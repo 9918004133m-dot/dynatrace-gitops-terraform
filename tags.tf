@@ -1,6 +1,6 @@
 resource "dynatrace_ingest_enrichment_config" "example" {
   type         = "CUSTOM"
-  value_source = "Manojtags"
+  value_source = "Manoj"
   target       = "primary_tags.role"
   condition    = "isNotNull(os.architecture)"
 }
