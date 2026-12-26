@@ -3,7 +3,7 @@ data "dynatrace_synthetic_location" "location" {
 }
 
 resource "dynatrace_credentials" "credentials_vault" {
-  name        = "#name#"
+  name        = "manoj"
   description = "my credentials vault"
   scopes      = ["SYNTHETIC"]
   token = "my-token"
