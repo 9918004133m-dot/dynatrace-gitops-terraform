@@ -1,12 +1,20 @@
 name: Dynatrace GitOps Terraform Pipeline
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - main
 
+concurrency:
+  group: dynatrace-terraform
+  cancel-in-progress: false
+
 jobs:
-  terraform:
+  plan:
+    name: Terraform Plan
     runs-on: self-hosted
 
     env:
@@ -20,8 +28,29 @@ jobs:
       - name: Terraform Init
         run: terraform init
 
+      - name: Terraform Validate
+        run: terraform validate
+
       - name: Terraform Plan
         run: terraform plan -no-color
+
+  apply:
+    name: Terraform Apply (Requires Approval)
+    needs: plan
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: self-hosted
+    environment: production
+
+    env:
+      DYNATRACE_ENV_URL: ${{ secrets.DYNATRACE_ENV_URL }}
+      DYNATRACE_API_TOKEN: ${{ secrets.DYNATRACE_API_TOKEN }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Terraform Init
+        run: terraform init
 
       - name: Terraform Apply
         run: terraform apply -auto-approve -no-color
