@@ -1,6 +1,6 @@
-resource "dynatrace_ingest_enrichment_config" "manoj" {
+resource "dynatrace_ingest_enrichment_config" "babu" {
   type         = "CUSTOM"
-  value_source = "Manoj"
+  value_source = "babu"
   target       = "primary_tags.role"
-  condition    = "isNotNull(os.arch)"
+  condition    = "isNotNull(os.role)"
 }
